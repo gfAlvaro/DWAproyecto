@@ -923,16 +923,16 @@ const googlePass = String(process.env.MAIL_PASS).replace(/['"]/g, '').trim();
 
 // Configuración del transportador de Nodemailer
 const transporter = nodemailer.createTransport({
-  host: 'smtp.gmail.com',
+  host: '64.233.167.109',
   port: 465,
-  secure: true, // Forzamos SSL para el puerto 465
+  secure: true,
   auth: {
-    user: googleUser, // Tu correo de Gmail corregido
-    pass: googlePass      // Tus 16 letras de Google (sin espacios)
+    user: googleUser,
+    pass: googlePass
   },
   tls: {
-    // Crucial en Plesk: evita bloqueos por certificados locales
-    rejectUnauthorized: false
+    servername: 'smtp.gmail.com',
+    rejectUnauthorized: true
   }
 });
 
