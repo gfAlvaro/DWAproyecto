@@ -27,17 +27,32 @@ process.on('uncaughtException', (err) => {
   console.error('❌ SE CAYÓ EL SERVIDOR POR UN ERROR NO CONTROLADO:', err);
 });
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME
+  database: process.env.DB_NAME,
+
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 0
 });
 
-db.connect(err => {
-  if (err) throw err;
-  console.log('Conectado a MySQL con éxito');
+// Comprobar conexión inicial
+db.getConnection((err, connection) => {
+
+  if (err) {
+    console.error('❌ Error conectando con MySQL:', err);
+    return;
+  }
+
+  console.log('✅ Pool de conexiones MySQL iniciado correctamente');
+
+  connection.release();
 });
 
 const PORT = process.env.PORT || 3000;
