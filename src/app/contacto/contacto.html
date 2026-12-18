@@ -15,4 +15,10 @@
   <input type="text" formControlName="subject" placeholder="Asunto">
   <textarea formControlName="message" placeholder="Mensaje"></textarea>
   <button type="submit" [disabled]="contactoForm.invalid || enviando">Enviar</button>
+@if (mensajeEstado) {
+<div style="margin-top:15px"
+[style.color]="mensajeEstado.includes('éxito') ? 'green' : 'red'">
+{{ mensajeEstado }}
+</div>
+}
 </form>
